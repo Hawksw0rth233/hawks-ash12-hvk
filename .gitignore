@@ -1,0 +1,9 @@
+bin/
+obj/
+__pycache__/
+*.user
+*.bundle
+*.zip
+/dist/
+/work/
+/Package/

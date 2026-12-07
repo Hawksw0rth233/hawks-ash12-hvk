@@ -1,0 +1,30 @@
+{
+  "manifest": [
+    {
+      "key": "hawks_ash12_hvk_geometry.bundle",
+      "dependencyKeys": []
+    },
+    {
+      "key": "hawks_ash12_hvk.bundle",
+      "dependencyKeys": [
+        "assets/commonassets/physics/physicsmaterials.bundle",
+        "cubemaps",
+        "shaders",
+        "hawks_ash12_hvk_geometry.bundle"
+      ]
+    },
+    {
+      "key": "hawks_ash12_magazine_30_geometry.bundle",
+      "dependencyKeys": []
+    },
+    {
+      "key": "hawks_ash12_magazine_30.bundle",
+      "dependencyKeys": [
+        "assets/commonassets/physics/physicsmaterials.bundle",
+        "cubemaps",
+        "shaders",
+        "hawks_ash12_magazine_30_geometry.bundle"
+      ]
+    }
+  ]
+}

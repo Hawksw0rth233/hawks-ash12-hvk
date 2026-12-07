@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0</Version>
+    <SptGame Condition="'$(SptGame)' == ''">E:\SPT 4.1.6</SptGame>
+    <Managed>$(SptGame)/EscapeFromTarkov_Data/Managed</Managed>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\HvkIds.cs" Link="HvkIds.cs" />
+    <Reference Include="Assembly-CSharp" HintPath="$(Managed)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Comfort" HintPath="$(Managed)/Comfort.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(Managed)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AudioModule" HintPath="$(Managed)/UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AssetBundleModule" HintPath="$(Managed)/UnityEngine.AssetBundleModule.dll" Private="false" />
+    <None Update="Audio/hawks_ash12_fire_audio.bundle" CopyToOutputDirectory="PreserveNewest" TargetPath="hawks_ash12_fire_audio.bundle" />
+    <Reference Include="BepInEx" HintPath="$(SptGame)/BepInEx/core/BepInEx.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(SptGame)/BepInEx/core/0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>
