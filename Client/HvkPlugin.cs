@@ -12,11 +12,10 @@ using FirearmController = EFT.Player.FirearmController;
 
 namespace Hawks.Ash12Hvk;
 
-[BepInPlugin(HvkIds.Mod + ".client", "Hawks's ASh-12 HVK", "0.1.0")]
+[BepInPlugin(HvkIds.Mod + ".client", "Hawks's ASh-12 HVK", "0.1.1")]
 public sealed class HvkPlugin : BaseUnityPlugin
 {
     private const int HvkAutomaticRpm = 400;
-    private const int StandardAshAutomaticRpm = 650;
     private static readonly ConditionalWeakTable<FirearmController, KitState> ActiveKits = new();
     private Harmony? _harmony;
 
@@ -24,7 +23,7 @@ public sealed class HvkPlugin : BaseUnityPlugin
     {
         try
         {
-            HvkFireAudio.Load(Path.GetDirectoryName(Info.Location)!, HvkAutomaticRpm, StandardAshAutomaticRpm);
+            HvkFireAudio.Load(Path.GetDirectoryName(Info.Location)!, HvkAutomaticRpm);
         }
         catch (Exception error)
         {
@@ -81,7 +80,6 @@ public sealed class HvkPlugin : BaseUnityPlugin
             stockFireport.parent?.Find("muzzleflash_000"));
         ActiveKits.Remove(controller);
         ActiveKits.Add(controller, state);
-        HvkFireAudio.Apply(controller._weaponSoundPlayer, controller.Item.FireRate);
         return state;
     }
 
@@ -195,7 +193,13 @@ public sealed class HvkPlugin : BaseUnityPlugin
             if (controller.Item.TemplateId != HvkIds.Weapon)
                 return;
 
-            HvkFireAudio.Apply(controller._weaponSoundPlayer, controller.Item.FireRate);
+            if (GetInstalledKit(controller.Item) == null)
+            {
+                HvkFireAudio.Restore(controller._weaponSoundPlayer);
+                return;
+            }
+
+            HvkFireAudio.Apply(controller._weaponSoundPlayer, HvkAutomaticRpm);
             if (GetKit(controller) is { } kit)
                 FillLowerChamber(controller, kit);
         }

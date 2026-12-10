@@ -30,7 +30,7 @@ internal sealed class HvkFireAudio : MonoBehaviour
     private SoundBank? _silencedTail;
     private int _rpm;
 
-    internal static void Load(string folder, int hvkRpm, int standardRpm)
+    internal static void Load(string folder, int hvkRpm)
     {
         _bundle = AssetBundle.LoadFromFile(Path.Combine(folder, "hawks_ash12_fire_audio.bundle"));
         if (_bundle == null)
@@ -38,7 +38,6 @@ internal sealed class HvkFireAudio : MonoBehaviour
 
         var clips = _bundle.LoadAllAssets<AudioClip>().ToDictionary(clip => clip.name);
         Profiles.Add(hvkRpm, (ReadTracks(clips, "body", hvkRpm), ReadTracks(clips, "tail", hvkRpm)));
-        Profiles.Add(standardRpm, (ReadTracks(clips, "body", standardRpm), null));
     }
 
     private static AudioClip[] ReadTracks(Dictionary<string, AudioClip> clips, string kind, int rpm)
@@ -136,6 +135,12 @@ internal sealed class HvkFireAudio : MonoBehaviour
         for (int i = 0; i < count && i < ranges.Length; i++)
             if (ranges[i].Clips is { Length: > 0 })
                 ranges[i].Clips = new[] { clips[start + i] };
+    }
+
+    internal static void Restore(WeaponSoundPlayer player)
+    {
+        if (player != null && player.TryGetComponent<HvkFireAudio>(out var audio))
+            audio.RestoreBanks();
     }
 
     private void RestoreBanks()
